@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+body {
+  background: #18191A;
+  color: white;
+}
+.button{
+  background: #464849;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px;
+  border-color: #5F5F5F 50%, transparent;
+  box-shadow: 0 1px 3px 0;
+  cursor: pointer;
+  
+}
+.button:hover{
+  background: #3C3D3D;
+  transition: 1px;
+}
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+ .login-form {
+    display: flex;
+    flex-direction: column; 
+    margin: 12px;
+  }
+
+  .login-form div {
+    display:flex;
+    flex-direction: column;
+    margin: 4px;
+  }
+
+  .login-form input {
+    border:  2px;
+    border:  black;
+    border-radius: 2px;
+    padding: 12px; 
+    background:gray;
+    color: black;
+  }
