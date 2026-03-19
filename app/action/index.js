@@ -1,37 +1,24 @@
 "use server"
 
-import { createUser, findUserByCredentials, updateInterested } from "@/db/queres";
+import {getEventById, createUser, findUserByCredentials, updateGoing, updateInterested } from "@/db/queres";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-
+import { Resend } from "resend";
+import EmailTemplete from "@/components/payments/emailTemplete";
 
 async function registerUser(fromData) {
     const user = Object.fromEntries(fromData);
     const created = await createUser(user);
     redirect("/login")
 }
-async function performLogin(fromData) {
+// app/action.js
+async function performLogin(formData) {
     try {
         const credential = {};
-        credential.email = fromData.get("email");
-        credential.password = fromData.get("password");
-        
+        credential.email = formData.get("email");
+        credential.password = formData.get("password");
         const found = await findUserByCredentials(credential);
-
-        if (found) {
-            // ১. অবজেক্টটিকে প্লেইন অবজেক্টে রূপান্তর এবং _id কে স্ট্রিং করা
-            const userPayload = {
-                _id: found._id.toString(), // Buffer কে String এ রূপান্তর
-                name: found.name,
-                email: found.email,
-                bio: found.bio,
-                // পাসওয়ার্ড বা __v এখানে বাদ দেওয়া হয়েছে নিরাপত্তার জন্য
-            };
-
-            return userPayload; 
-        }
-
-        return null;
+        return found;
     } catch (error) {
         throw error;
     }
@@ -45,5 +32,32 @@ async function addInterestedEvent(eventId, authId) {
     revalidatePath("/")
     
 }
+async function addEventGoing(eventId, user) {
+    try{
+        await updateGoing(eventId, user?.id)
+        await sendEmail(eventId, user)
+    }catch(error){
+        throw error;
+    }
+    revalidatePath("/")
+    redirect("/")
+    
+}
 
-export  {registerUser, performLogin, addInterestedEvent};
+async function sendEmail(eventId, user) {
+    try{
+        const event = await getEventById(eventId);
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const massage = `Dear ${user?.name}, you have been successfully registed for the event, ${event?.name}. Please carry this email and your official id to the venue. We are excited to have you here.`;
+    const send =  await resend.emails.send({
+        from:"onboarding@resend.dev",
+        to: user?.email,
+        subject:"successfully registed for this event",
+        react: EmailTemplete({massage})
+    })
+    } catch(error){
+        throw error;
+    }
+}
+
+export  {registerUser, performLogin, addInterestedEvent, addEventGoing, sendEmail};

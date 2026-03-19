@@ -1,15 +1,27 @@
 import Image from "next/image";
 import ActionButton from "../actionButton";
+import { getBlurData } from "@/utils/blur-genaretor";
 
-
-export default function HeroSection({eventInfo}) {
+export default async function HeroSection({ eventInfo }) {
+  const { base64 } = await getBlurData(eventInfo?.imageUrl);
+  const eventId = eventInfo?.id?.toString() || eventInfo?._id?.toString();
+  const serializedInterestedIds =
+    eventInfo?.interested_ids?.map((id) => id.toString()) || [];
+  const serializedGoingIds = eventInfo.going_ids.map((id) => id.toString());
   return (
     <section className="container">
       <div className="bg-linear-to-b from-slate-200/20 to-slate-800/30">
-        <Image width={900} height={900} src={eventInfo.imageUrl} alt="Event 1" className="h-112.5 mx-auto" />
+        <Image
+          width={900}
+          height={900}
+          src={eventInfo.imageUrl}
+          alt="Event 1"
+          className="h-112.5 mx-auto"
+          placeholder="blur"
+          blurDataURL={base64}
+        />
       </div>
 
-      
       <div className="flex items-end">
         <div className="flex-auto py-4">
           <h1 className="font-bold text-2xl">{eventInfo.name}</h1>
@@ -21,8 +33,13 @@ export default function HeroSection({eventInfo}) {
           </div>
         </div>
 
-        <ActionButton eventId={eventInfo?.id} interestedUserIds={eventInfo?.interested_ids} formDetails={true} />
+        <ActionButton
+          goingUserIds={serializedGoingIds}
+          eventId={eventId}
+          interestedUserIds={serializedInterestedIds}
+          formDetails={true}
+        />
       </div>
     </section>
-  )
+  );
 }

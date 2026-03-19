@@ -1,8 +1,13 @@
+"use client"
+import { useAuth } from "@/app/hooks/useAuth"
+import { addEventGoing } from "@/app/action"
 
+export default function PaymentForm({eventId}) {
 
-export default function PaymentForm() {
+  const {auth} = useAuth()
+
   return (
-    <form>
+    <form action={()=> addEventGoing(eventId, auth)}>
           <div className="my-4 space-y-2">
             <label htmlFor="name" className="block">Name</label>
             <input type="text" id="name" className="w-full bg-[#27292F] border border-[#CCCCCC]/20 py-1 px-2 rounded-md" />
@@ -15,18 +20,18 @@ export default function PaymentForm() {
           </div>
 
           <div className="my-4 space-y-2">
-            <label for="card" className="block">Card Number</label>
+            <label htmlFor="card" className="block">Card Number</label>
             <input type="text" id="card" className="w-full bg-[#27292F] border border-[#CCCCCC]/20 py-1 px-2 rounded-md" />
           </div>
 
           <div className="my-4 space-y-2">
-            <label for="expiry" className="block">Expiry Date</label>
+            <label htmlFor="expiry" className="block">Expiry Date</label>
             <input type="text" id="expiry"
               className="w-full bg-[#27292F] border border-[#CCCCCC]/20 py-1 px-2 rounded-md" />
           </div>
 
           <div className="my-4 space-y-2">
-            <label for="cvv" className="block">CVV</label>
+            <label htmlFor="cvv" className="block">CVV</label>
             <input type="text" id="cvv" className="w-full bg-[#27292F] border border-[#CCCCCC]/20 py-1 px-2 rounded-md" />
           </div>
 

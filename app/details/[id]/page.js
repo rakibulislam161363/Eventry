@@ -2,6 +2,18 @@ import EvenDetails from "@/components/details/evenDetails"
 import EvenVenu from "@/components/details/evenVenu"
 import HeroSection from "@/components/details/heroSection"
 import { getEventById } from "@/db/queres";
+export async function generateMetadata({params}){
+  const {id} = await params;
+  const eventInfo = await getEventById(id);
+  return{
+    title: `Eventry - ${eventInfo?.name}`,
+    description: eventInfo?.details,
+    openGraph:{
+      images:[eventInfo?.imageUrl]
+    }
+  }
+
+}
 
 export default async function eventDetailsPage({params}) {
 
