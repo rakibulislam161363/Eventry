@@ -7,7 +7,7 @@ function Navber() {
     <div className="container flex justify-between items-center py-4">
       <div className="nav-brand">
         <Link href="/">
-          <Image height={135} width={135} src="/logo.svg" alt="Eventry" className="h-11.25" />
+          <Image height={50} width={50} src="/logo.png" alt="Eventry" className="h-11.25 rounded-full" />
         </Link>
       </div>
 
